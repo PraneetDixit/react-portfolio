@@ -9,6 +9,7 @@ import stylecast from "../Resources/stylecast.png";
 import propup from "../Resources/propup.png";
 import proboticists from "../Resources/Proboticists.png";
 import robotix from "../Resources/robotix.png";
+import joint from "../Resources/joint.png";
 
 const projects = {
     software: [
@@ -77,6 +78,14 @@ const projects = {
         },
     ],
     hardware: [
+        {
+            name: "Joint Detector",
+            description:
+                "An automated, hardware-software splice detection system designed to protect high-precision printheads in continuous-feed digital printing.",
+            img: joint,
+            github: "https://github.com/PraneetDixit/Joint-Detector",
+            tags: ["Mechanical Design", "Embedded Systems", "Python"],
+        },
         {
             name: "ProPup Feet Design",
             description:
