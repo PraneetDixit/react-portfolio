@@ -1,0 +1,8 @@
+.aboutText p {
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+.aboutText p + p {
+  margin-top: 22px;
+}

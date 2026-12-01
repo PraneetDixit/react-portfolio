@@ -1,0 +1,261 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  width: min(1180px, 100% - 32px);
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.modal[open] {
+  display: flex;
+  animation: modalIn 0.25s ease-out;
+}
+
+.modal::backdrop {
+  background: rgba(4, 8, 12, 0.75);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.modalPanel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.modalPanel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modalPanel header h3 {
+  font-size: 22px;
+}
+
+.modalClose {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 17px;
+}
+
+.modalClose:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.modalBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  /* Scrolls only if a screen is too small to hold the content. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 28px 24px;
+}
+
+.modalMain > .tags {
+  margin-top: 12px;
+}
+
+.modalSummary {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.modalAside {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+
+.modalAside h4 {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.modalAside h4:first-child {
+  margin-top: 0;
+}
+
+.modalAside p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.modalAside .projectLinks {
+  margin-top: 10px;
+}
+
+.highlights {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.highlights li {
+  position: relative;
+  padding: 7px 0 7px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+}
+
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 15px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+
+/* Carousel */
+.viewport {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+
+.slide {
+  flex: 0 0 100%;
+  height: clamp(160px, 100vh - 400px, 440px);
+  height: clamp(160px, 100dvh - 400px, 440px);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carouselNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(22, 33, 44, 0.85);
+  color: #fff;
+}
+
+.carouselNav.prev {
+  left: 12px;
+}
+
+.carouselNav.next {
+  right: 12px;
+}
+
+.caption {
+  min-height: 22px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 8px;
+  padding-bottom: 4px;
+}
+
+.thumbs button {
+  flex: 0 0 82px;
+  height: 56px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.thumbs button.active {
+  border-color: var(--accent);
+}
+
+.thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Short laptop screens: tighten the text */
+@media (min-width: 881px) and (max-height: 720px) {
+  .modalAside h4 {
+    margin-top: 12px;
+  }
+
+  .modalAside p,
+  .modalAside .highlights li {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .modalAside .highlights li {
+    padding-block: 5px;
+  }
+
+  .modalAside .highlights li::before {
+    top: 12px;
+  }
+}
+
+@media (max-width: 880px) {
+  .modalBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .modalAside {
+    padding: 20px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 520px) {
+  .modalPanel header,
+  .modalBody {
+    padding-inline: 16px;
+  }
+
+  .slide {
+    height: 240px;
+  }
+}
